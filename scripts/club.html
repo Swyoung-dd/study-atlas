@@ -1,0 +1,19 @@
+<section class="club-lab" aria-label="读书会筹备实验">
+  <div class="club-inputs">
+    <label>人数<select id="club-count"><option>8</option><option selected>12</option><option>20</option></select></label>
+    <label>总预算<select id="club-budget"><option>80</option><option>120</option><option selected>140</option></select> 元</label>
+    <button id="club-reset">重置 ↺</button>
+  </div>
+  <div aria-live="polite">
+    <div class="club-row"><b>01　查场地</b><span id="club-price"></span></div>
+    <div class="club-row"><b>02　核对稿件</b><span id="club-draft"></span></div>
+    <div class="club-row"><b>03　正式稿</b><span id="club-final"></span></div>
+  </div>
+  <div class="club-actions">
+    <button id="club-reject">拒绝写入</button>
+    <button id="club-approve">批准写入</button>
+  </div>
+  <small id="club-status"></small>
+  <details><summary>查看工具回执顺序</summary><code id="club-log"></code></details>
+  <script id="club-data" type="application/json">CLUB_JSON</script>
+</section>

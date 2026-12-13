@@ -1,6 +1,6 @@
 # 学习手记 · Study Atlas
 
-[打开学习目录](https://swyoung-dd.github.io/study-atlas/) · [LangGraph 学习指南](https://swyoung-dd.github.io/study-atlas/ai/applications/langgraph/) · [强化学习入门](https://swyoung-dd.github.io/study-atlas/ai/reinforcement-learning/dqn-ppo/) · [LangChain 学习指南](https://swyoung-dd.github.io/study-atlas/ai/applications/langchain/) · [阅读《图解 Transformer》](https://swyoung-dd.github.io/study-atlas/ai/deep-learning/transformer/)
+[打开学习目录](https://swyoung-dd.github.io/study-atlas/) · [Deep Agents 学习指南](https://swyoung-dd.github.io/study-atlas/ai/applications/deepagents/) · [LangGraph 学习指南](https://swyoung-dd.github.io/study-atlas/ai/applications/langgraph/) · [强化学习入门](https://swyoung-dd.github.io/study-atlas/ai/reinforcement-learning/dqn-ppo/) · [LangChain 学习指南](https://swyoung-dd.github.io/study-atlas/ai/applications/langchain/) · [阅读《图解 Transformer》](https://swyoung-dd.github.io/study-atlas/ai/deep-learning/transformer/)
 
 这里按主题存放中文学习笔记。首页按分类列出文章，可搜索标题、分类、摘要和章节名。按 `/` 聚焦搜索框。
 
@@ -11,6 +11,10 @@
 ```text
 ai/                         人工智能
   applications/             AI 应用开发
+    deepagents/
+      index.md              社区读书会导读
+      chapters/             从任务规划到审核与评估
+      examples/             本地实验、测试和回放样本
     langgraph/
       index.md              出游规划导读
       chapters/             从状态图到恢复与测试
