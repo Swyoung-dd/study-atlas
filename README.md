@@ -1,6 +1,6 @@
 # 学习手记 · Study Atlas
 
-[打开学习目录](https://swyoung-dd.github.io/study-atlas/) · [LangChain 学习指南](https://swyoung-dd.github.io/study-atlas/ai/applications/langchain/) · [阅读《图解 Transformer》](https://swyoung-dd.github.io/study-atlas/ai/deep-learning/transformer/)
+[打开学习目录](https://swyoung-dd.github.io/study-atlas/) · [强化学习入门](https://swyoung-dd.github.io/study-atlas/ai/reinforcement-learning/dqn-ppo/) · [LangChain 学习指南](https://swyoung-dd.github.io/study-atlas/ai/applications/langchain/) · [阅读《图解 Transformer》](https://swyoung-dd.github.io/study-atlas/ai/deep-learning/transformer/)
 
 这里按主题存放中文学习笔记。首页按分类列出文章，可搜索标题、分类、摘要和章节名。按 `/` 聚焦搜索框。
 
@@ -19,6 +19,9 @@ ai/                         人工智能
     transformer/
       index.md              文章正文
       images/               可选的文章配图
+  reinforcement-learning/   强化学习
+    dqn-ppo/
+      index.md              迷宫算例与策略裁剪实验
 categories.yml              分类路径对应的中文名称
 assets/                     公共样式和交互脚本
 scripts/                    网页生成器与插图

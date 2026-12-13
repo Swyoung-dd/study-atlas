@@ -21,6 +21,7 @@ md.renderer.rules.fence = (tokens, i, ...rest) => {
   const token = tokens[i]
   if (token.info === 'math') return katex.renderToString(token.content, {displayMode:true})
   if (token.info === 'attention-demo') return read('scripts/attention.html')
+  if (token.info === 'rl-demo') return read('scripts/rl.html')
   return fence(tokens, i, ...rest)
 }
 function discover(dir = '') {
