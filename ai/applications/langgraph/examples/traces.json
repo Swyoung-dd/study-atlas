@@ -1,0 +1,568 @@
+{
+  "sun-40": {
+    "steps": [
+      [
+        "prepare",
+        {
+          "index": 0,
+          "status": "planning"
+        }
+      ],
+      [
+        "parallel",
+        {
+          "places": [
+            "湖畔公园",
+            "图书馆"
+          ],
+          "base": 50
+        }
+      ],
+      [
+        "propose",
+        {
+          "place": "湖畔公园",
+          "cost": 70
+        }
+      ],
+      [
+        "check",
+        {
+          "checked": [
+            "湖畔公园"
+          ],
+          "index": 1
+        }
+      ],
+      [
+        "propose",
+        {
+          "place": "图书馆",
+          "cost": 50
+        }
+      ],
+      [
+        "check",
+        {
+          "checked": [
+            "图书馆"
+          ]
+        }
+      ],
+      [
+        "no_plan",
+        {
+          "status": "over_budget"
+        }
+      ]
+    ],
+    "decisions": {}
+  },
+  "sun-50": {
+    "steps": [
+      [
+        "prepare",
+        {
+          "index": 0,
+          "status": "planning"
+        }
+      ],
+      [
+        "parallel",
+        {
+          "places": [
+            "湖畔公园",
+            "图书馆"
+          ],
+          "base": 50
+        }
+      ],
+      [
+        "propose",
+        {
+          "place": "湖畔公园",
+          "cost": 70
+        }
+      ],
+      [
+        "check",
+        {
+          "checked": [
+            "湖畔公园"
+          ],
+          "index": 1
+        }
+      ],
+      [
+        "propose",
+        {
+          "place": "图书馆",
+          "cost": 50
+        }
+      ],
+      [
+        "check",
+        {
+          "checked": [
+            "图书馆"
+          ]
+        }
+      ],
+      [
+        "pause",
+        {
+          "place": "图书馆",
+          "cost": 50,
+          "budget": 50
+        }
+      ]
+    ],
+    "decisions": {
+      "yes": "confirmed",
+      "no": "cancelled"
+    }
+  },
+  "sun-70": {
+    "steps": [
+      [
+        "prepare",
+        {
+          "index": 0,
+          "status": "planning"
+        }
+      ],
+      [
+        "parallel",
+        {
+          "places": [
+            "湖畔公园",
+            "图书馆"
+          ],
+          "base": 50
+        }
+      ],
+      [
+        "propose",
+        {
+          "place": "湖畔公园",
+          "cost": 70
+        }
+      ],
+      [
+        "check",
+        {
+          "checked": [
+            "湖畔公园"
+          ]
+        }
+      ],
+      [
+        "pause",
+        {
+          "place": "湖畔公园",
+          "cost": 70,
+          "budget": 70
+        }
+      ]
+    ],
+    "decisions": {
+      "yes": "confirmed",
+      "no": "cancelled"
+    }
+  },
+  "sun-80": {
+    "steps": [
+      [
+        "prepare",
+        {
+          "index": 0,
+          "status": "planning"
+        }
+      ],
+      [
+        "parallel",
+        {
+          "places": [
+            "湖畔公园",
+            "图书馆"
+          ],
+          "base": 50
+        }
+      ],
+      [
+        "propose",
+        {
+          "place": "湖畔公园",
+          "cost": 70
+        }
+      ],
+      [
+        "check",
+        {
+          "checked": [
+            "湖畔公园"
+          ]
+        }
+      ],
+      [
+        "pause",
+        {
+          "place": "湖畔公园",
+          "cost": 70,
+          "budget": 80
+        }
+      ]
+    ],
+    "decisions": {
+      "yes": "confirmed",
+      "no": "cancelled"
+    }
+  },
+  "sun-90": {
+    "steps": [
+      [
+        "prepare",
+        {
+          "index": 0,
+          "status": "planning"
+        }
+      ],
+      [
+        "parallel",
+        {
+          "places": [
+            "湖畔公园",
+            "图书馆"
+          ],
+          "base": 50
+        }
+      ],
+      [
+        "propose",
+        {
+          "place": "湖畔公园",
+          "cost": 70
+        }
+      ],
+      [
+        "check",
+        {
+          "checked": [
+            "湖畔公园"
+          ]
+        }
+      ],
+      [
+        "pause",
+        {
+          "place": "湖畔公园",
+          "cost": 70,
+          "budget": 90
+        }
+      ]
+    ],
+    "decisions": {
+      "yes": "confirmed",
+      "no": "cancelled"
+    }
+  },
+  "rain-40": {
+    "steps": [
+      [
+        "prepare",
+        {
+          "index": 0,
+          "status": "planning"
+        }
+      ],
+      [
+        "parallel",
+        {
+          "places": [
+            "科学馆",
+            "图书馆"
+          ],
+          "base": 50
+        }
+      ],
+      [
+        "propose",
+        {
+          "place": "科学馆",
+          "cost": 90
+        }
+      ],
+      [
+        "check",
+        {
+          "checked": [
+            "科学馆"
+          ],
+          "index": 1
+        }
+      ],
+      [
+        "propose",
+        {
+          "place": "图书馆",
+          "cost": 50
+        }
+      ],
+      [
+        "check",
+        {
+          "checked": [
+            "图书馆"
+          ]
+        }
+      ],
+      [
+        "no_plan",
+        {
+          "status": "over_budget"
+        }
+      ]
+    ],
+    "decisions": {}
+  },
+  "rain-50": {
+    "steps": [
+      [
+        "prepare",
+        {
+          "index": 0,
+          "status": "planning"
+        }
+      ],
+      [
+        "parallel",
+        {
+          "places": [
+            "科学馆",
+            "图书馆"
+          ],
+          "base": 50
+        }
+      ],
+      [
+        "propose",
+        {
+          "place": "科学馆",
+          "cost": 90
+        }
+      ],
+      [
+        "check",
+        {
+          "checked": [
+            "科学馆"
+          ],
+          "index": 1
+        }
+      ],
+      [
+        "propose",
+        {
+          "place": "图书馆",
+          "cost": 50
+        }
+      ],
+      [
+        "check",
+        {
+          "checked": [
+            "图书馆"
+          ]
+        }
+      ],
+      [
+        "pause",
+        {
+          "place": "图书馆",
+          "cost": 50,
+          "budget": 50
+        }
+      ]
+    ],
+    "decisions": {
+      "yes": "confirmed",
+      "no": "cancelled"
+    }
+  },
+  "rain-70": {
+    "steps": [
+      [
+        "prepare",
+        {
+          "index": 0,
+          "status": "planning"
+        }
+      ],
+      [
+        "parallel",
+        {
+          "places": [
+            "科学馆",
+            "图书馆"
+          ],
+          "base": 50
+        }
+      ],
+      [
+        "propose",
+        {
+          "place": "科学馆",
+          "cost": 90
+        }
+      ],
+      [
+        "check",
+        {
+          "checked": [
+            "科学馆"
+          ],
+          "index": 1
+        }
+      ],
+      [
+        "propose",
+        {
+          "place": "图书馆",
+          "cost": 50
+        }
+      ],
+      [
+        "check",
+        {
+          "checked": [
+            "图书馆"
+          ]
+        }
+      ],
+      [
+        "pause",
+        {
+          "place": "图书馆",
+          "cost": 50,
+          "budget": 70
+        }
+      ]
+    ],
+    "decisions": {
+      "yes": "confirmed",
+      "no": "cancelled"
+    }
+  },
+  "rain-80": {
+    "steps": [
+      [
+        "prepare",
+        {
+          "index": 0,
+          "status": "planning"
+        }
+      ],
+      [
+        "parallel",
+        {
+          "places": [
+            "科学馆",
+            "图书馆"
+          ],
+          "base": 50
+        }
+      ],
+      [
+        "propose",
+        {
+          "place": "科学馆",
+          "cost": 90
+        }
+      ],
+      [
+        "check",
+        {
+          "checked": [
+            "科学馆"
+          ],
+          "index": 1
+        }
+      ],
+      [
+        "propose",
+        {
+          "place": "图书馆",
+          "cost": 50
+        }
+      ],
+      [
+        "check",
+        {
+          "checked": [
+            "图书馆"
+          ]
+        }
+      ],
+      [
+        "pause",
+        {
+          "place": "图书馆",
+          "cost": 50,
+          "budget": 80
+        }
+      ]
+    ],
+    "decisions": {
+      "yes": "confirmed",
+      "no": "cancelled"
+    }
+  },
+  "rain-90": {
+    "steps": [
+      [
+        "prepare",
+        {
+          "index": 0,
+          "status": "planning"
+        }
+      ],
+      [
+        "parallel",
+        {
+          "places": [
+            "科学馆",
+            "图书馆"
+          ],
+          "base": 50
+        }
+      ],
+      [
+        "propose",
+        {
+          "place": "科学馆",
+          "cost": 90
+        }
+      ],
+      [
+        "check",
+        {
+          "checked": [
+            "科学馆"
+          ]
+        }
+      ],
+      [
+        "pause",
+        {
+          "place": "科学馆",
+          "cost": 90,
+          "budget": 90
+        }
+      ]
+    ],
+    "decisions": {
+      "yes": "confirmed",
+      "no": "cancelled"
+    }
+  }
+}

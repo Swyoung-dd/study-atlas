@@ -1,0 +1,17 @@
+<section class="trip-lab" aria-label="出游决策图回放">
+  <div class="trip-picks">
+    <label>天气 <select id="sky"><option value="sun">晴天</option><option value="rain" selected>雨天</option></select></label>
+    <label>预算 <select id="budget"><option>40</option><option>50</option><option>70</option><option selected>80</option><option>90</option></select> 元</label>
+    <button id="trip-reset">重置 ↺</button>
+  </div>
+  <ol class="trip-road" aria-label="本次运行的步骤"></ol>
+  <div class="trip-now" aria-live="polite"></div>
+  <div class="trip-keys">
+    <button id="trip-prev">上一步</button>
+    <button id="trip-next">下一步 →</button>
+    <button id="trip-no">取消行程</button>
+    <button id="trip-yes">确认行程</button>
+  </div>
+  <small>来自配套 Python 程序的离线回放。天气与价格为教学设定。</small>
+  <script type="application/json" id="trip-data">TRIP_JSON</script>
+</section>

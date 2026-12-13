@@ -21,6 +21,10 @@ md.renderer.rules.fence = (tokens, i, ...rest) => {
   const token = tokens[i]
   if (token.info === 'math') return katex.renderToString(token.content, {displayMode:true})
   if (token.info === 'attention-demo') return read('scripts/attention.html')
+  if (token.info === 'trip-demo') {
+    const runs = JSON.parse(read('ai/applications/langgraph/examples/traces.json'))
+    return read('scripts/trip.html').replace('TRIP_JSON', () => JSON.stringify(runs).replaceAll('<', '\\u003c'))
+  }
   if (token.info === 'rl-demo') return read('scripts/rl.html')
   return fence(tokens, i, ...rest)
 }
@@ -52,7 +56,7 @@ function discover(dir = '') {
       const intro = md.renderer.render(tokens, md.options, {})
       const body = series ? contents(chapters, intro) : intro
       if (series) sections.push(...chapters.map(c=>c.title))
-      const art = cover === 'library' ? read('scripts/library.svg') : cover === 'transformer' ? illustration : ''
+      const art = cover === 'trip' ? read('scripts/trip.svg') : cover === 'library' ? read('scripts/library.svg') : cover === 'transformer' ? illustration : ''
       notes.push({dir,path, labels:labels.map(esc), sections, title:esc(title), summary:esc(summary),
         date, body, art, chapters, root:'../'.repeat(parts.length)})
     }
@@ -103,6 +107,7 @@ function page(root, title, desc, main, reading) {
 <link rel="icon" href="${root}assets/mark.svg">
 <link rel="stylesheet" href="${root}assets/base.css">
 ${reading?`<link rel="stylesheet" href="${root}assets/katex.min.css"><link rel="stylesheet" href="${root}assets/github-dark.min.css">`:''}
+${main.includes('class="trip-lab"') ? `<link rel="stylesheet" href="${root}assets/trip.css"><script defer src="${root}assets/trip.js"></script>` : ''}
 <script defer src="${root}assets/site.js"></script></head>
 <body><header class="top"><div class="wrap">
 <a class="brand" href="${root}"><img width="34" height="34" src="${root}assets/mark.svg" alt="">学习手记 <span>Study Atlas</span></a>
