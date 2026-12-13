@@ -1,6 +1,6 @@
 # 学习手记 · Study Atlas
 
-[打开学习目录](https://swyoung-dd.github.io/study-atlas/) · [Deep Agents 学习指南](https://swyoung-dd.github.io/study-atlas/ai/applications/deepagents/) · [LangGraph 学习指南](https://swyoung-dd.github.io/study-atlas/ai/applications/langgraph/) · [强化学习入门](https://swyoung-dd.github.io/study-atlas/ai/reinforcement-learning/dqn-ppo/) · [LangChain 学习指南](https://swyoung-dd.github.io/study-atlas/ai/applications/langchain/) · [阅读《图解 Transformer》](https://swyoung-dd.github.io/study-atlas/ai/deep-learning/transformer/)
+[打开学习目录](https://swyoung-dd.github.io/study-atlas/) · [阅读《图解 Transformer》](https://swyoung-dd.github.io/study-atlas/ai/deep-learning/transformer/)
 
 这里按主题存放中文学习笔记。首页按分类列出文章，可搜索标题、分类、摘要和章节名。按 `/` 聚焦搜索框。
 
@@ -10,26 +10,10 @@
 
 ```text
 ai/                         人工智能
-  applications/             AI 应用开发
-    deepagents/
-      index.md              社区读书会导读
-      chapters/             从任务规划到审核与评估
-      examples/             本地实验、测试和回放样本
-    langgraph/
-      index.md              出游规划导读
-      chapters/             从状态图到恢复与测试
-      examples/             本地程序、测试和演示轨迹
-    langchain/
-      index.md              导读与学习路线
-      chapters/             每章一份 Markdown
-      examples/             虚构图书馆的练习与测试
   deep-learning/            深度学习
     transformer/
       index.md              文章正文
       images/               可选的文章配图
-  reinforcement-learning/   强化学习
-    dqn-ppo/
-      index.md              迷宫算例与策略裁剪实验
 categories.yml              分类路径对应的中文名称
 assets/                     公共样式和交互脚本
 scripts/                    网页生成器与插图
@@ -69,7 +53,7 @@ databases/mysql: MySQL
 
 ## 添加多章长文
 
-在文章的 `index.md` 文件头中增加 `series: true`。正文作为导读，不使用二级标题。将章节按顺序命名为 `chapters/01-start.md`、`chapters/02-next.md` 等。每章依次写一级标题、空行、一行简介、空行、若干二级标题与正文。构建会生成总目录、分节链接与前后章导航。示例可参考 [LangChain 章节](ai/applications/langchain/chapters/)。
+在文章的 `index.md` 文件头中增加 `series: true`。正文作为导读，不使用二级标题。将章节按顺序命名为 `chapters/01-start.md`、`chapters/02-next.md` 等。每章依次写一级标题、空行、一行简介、空行、若干二级标题与正文。构建会生成总目录、分节链接与前后章导航。
 
 ## 本地构建
 

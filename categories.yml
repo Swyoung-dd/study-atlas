@@ -1,5 +1,3 @@
 # 路径对应的中文名称。未配置的分类会直接显示文件夹名。
 ai: 人工智能
 ai/deep-learning: 深度学习
-ai/applications: AI 应用开发
-ai/reinforcement-learning: 强化学习
