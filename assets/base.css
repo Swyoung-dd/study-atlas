@@ -109,3 +109,35 @@ article .katex-display{font-size:.85em}.result{font-size:14px}footer.wrap{margin
 @media print{.top,.mobile,aside,footer,.tail{display:none!important}.reader{display:block;width:100%}article{font-size:12pt}pre,table,#lab{break-inside:avoid}article pre{white-space:pre-wrap}article h2{break-after:avoid}}
 
 article img{max-width:100%;height:auto}
+
+.book-actions,.chapter-nav{display:flex;align-items:center;gap:22px;justify-content:space-between}
+.book-actions{justify-content:start;color:var(--quiet);font-size:15px;margin:22px 0 32px}
+.book-actions .cta{margin:0}
+.contents section{border-top:1px solid var(--rule);padding:25px 0 30px}
+.contents h2{font-size:24px;margin:0 0 10px}
+.contents p{color:var(--quiet);font-size:16px;line-height:1.75}
+.contents section>div{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;font-size:15px}
+.contents small{display:inline-block;min-width:42px;font:13px var(--mono);color:var(--red)}
+.chapter h1{font-size:clamp(29px,3.2vw,44px);letter-spacing:-.02em}
+.chapter h2:before{content:var(--chapter) counter(chapter)}
+.chapter-nav{align-items:stretch;margin-top:42px}
+.chapter-nav a{width:50%;padding:14px 0;color:var(--red);font-size:14px;border-top:1px solid var(--rule)}
+.chapter-nav a:last-child{text-align:right}
+.chapter-nav strong{display:block;color:var(--ink);font-size:16px;font-weight:500}
+.chapter-nav a:hover strong{text-decoration:underline}
+.chapter .tail{margin-top:8px}
+.chapter article h3{font-size:18px}
+.chapter article table{table-layout:fixed}
+.chapter article pre{margin-top:0}
+.copy-row{display:flex;justify-content:space-between;align-items:center;background:#17272e;color:#c0cecf;padding:8px 17px 0;font:12px var(--mono);border-radius:6px 6px 0 0}
+.copy-row button{background:none;color:white;font-size:13px;border:1px solid #738587;padding:3px 10px;cursor:pointer;border-radius:4px}
+.copy-row + pre{border-radius:0 0 6px 6px;padding-top:12px}
+@media(max-width:700px){
+.contents section>div{grid-template-columns:1fr}
+.contents h2{font-size:21px}
+.book-actions{gap:14px;flex-wrap:wrap}
+.chapter-nav{gap:14px}
+.chapter-nav strong{font-size:14px}
+}
+
+.chapter code.language-text{white-space:pre-wrap;overflow-wrap:anywhere}

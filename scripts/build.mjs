@@ -3,6 +3,7 @@ import MarkdownIt from 'markdown-it'
 import katex from 'katex'
 import hljs from 'highlight.js'
 import { parse } from 'yaml'
+import { chaptersFor, contents, chapterPage } from './series.mjs'
 import { illustration } from './illustration.mjs'
 
 const repo = 'https://github.com/Swyoung-dd/study-atlas'
@@ -35,7 +36,7 @@ function discover(dir = '') {
       const text = read(dir + 'index.md').replace(/\r\n/g,'\n')
       const match = /^---\n([\s\S]+?)\n---\n([\s\S]*)$/.exec(text)
       if (!match) throw Error(dir + ' 缺少 YAML 头')
-      const {title, date, summary, cover} = parse(match[1])
+      const {title, date, summary, cover, series} = parse(match[1])
       if (!title || !summary || !/^\d{4}-\d\d-\d\d$/.test(date)) throw Error(dir + ' 请填写 title、summary 和 date')
       const tokens = md.parse(match[2], {})
       const sections = []
@@ -45,14 +46,19 @@ function discover(dir = '') {
           token.attrSet('id', 's'+sections.length)
         }
       })
-      const body = md.renderer.render(tokens, md.options, {})
+      const chapters = series ? chaptersFor(dir,md) : []
+      if (series && (!chapters.length || sections.length)) throw Error('分章笔记需要章节文件，导读不应再含二级标题')
+      const intro = md.renderer.render(tokens, md.options, {})
+      const body = series ? contents(chapters, intro) : intro
+      if (series) sections.push(...chapters.map(c=>c.title))
+      const art = cover === 'library' ? read('scripts/library.svg') : cover === 'transformer' ? illustration : ''
       notes.push({dir,path, labels:labels.map(esc), sections, title:esc(title), summary:esc(summary),
-        date, body, art:cover === 'transformer' ? illustration : '', root:'../'.repeat(parts.length)})
+        date, body, art, chapters, root:'../'.repeat(parts.length)})
     }
   }
   return notes
 }
-const notes = discover().sort((a,b)=>b.date.localeCompare(a.date))
+const notes = discover().sort((a,b)=>b.date.localeCompare(a.date) || b.chapters.length-a.chapters.length)
 if (!notes.length) throw Error('没有找到笔记')
 const number = i => String(i+1).padStart(2,'0')
 const meta = n => `<div class="meta">${n.labels.join('<i> / </i>')}<i>·</i><time>${n.date}</time></div>`
@@ -73,8 +79,8 @@ function home() {
       <input type="search" placeholder="搜索笔记或分类" aria-label="搜索笔记或分类"><kbd>/</kbd></label></div>
       ${[...groups].map(([group, items])=>`<section class="group">
         <h3><svg width="21" height="18" viewBox="0 0 21 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M1 16V2h7l3 3h9v11zM1 7h19"/></svg>${group}</h3>
-        <div>${items.map(n=>`<details data-summary="${n.summary}"><summary><span>${n.title}</span><time>${n.date}</time></summary>
-          <div class="chapters"><a href="${n.path}">阅读全文 ↗</a>${n.sections.map((s,i)=>`<a href="${n.path}#s${i+1}">${number(i)}　${s}</a>`).join('')}</div>
+        <div>${items.map(n=>`<details data-summary="${n.summary} ${n.chapters.flatMap(c=>c.sections).join(' ')}"><summary><span>${n.title}</span><time>${n.date}</time></summary>
+          <div class="chapters"><a href="${n.path}">阅读全文 ↗</a>${n.sections.map((s,i)=>`<a href="${n.path}${n.chapters[i]?.slug || '#s'+(i+1)}">${number(i)}　${s}</a>`).join('')}</div>
         </details>`).join('')}</div></section>`).join('')}
       <p hidden id="empty" role="status">没有匹配的笔记，换个关键词试试。</p>
     </section></main>`
@@ -82,9 +88,9 @@ function home() {
 function article(n) {
   const links = n.sections.map((s,i)=>`<a href="#s${i+1}"><small>${number(i)}</small> ${s}</a>`).join('')
   return `<main class="wrap reader">
-    <aside><nav aria-label="文章目录"><b>本篇目录</b>${links}</nav></aside>
+    <aside><nav aria-label="文章目录"><b>${n.chapters.length?'全书目录':'本篇目录'}</b>${links}</nav></aside>
     <article><header>${meta(n)}<h1>${n.title}</h1><p>${n.summary}</p></header>
-    ${links?`<details class="mobile"><summary>本篇目录 · ${n.sections.length} 节</summary>${links}</details>`:''}
+    ${links?`<details class="mobile"><summary>${n.chapters.length?'全书目录':'本篇目录'} · ${n.sections.length} ${n.chapters.length?'章':'节'}</summary>${links}</details>`:''}
     ${n.body}
     <div class="tail"><a href="${n.root}#notes">← 全部笔记</a><a href="${repo}/blob/main/${n.path}index.md">阅读源码 ↗</a></div></article></main>`
 }
@@ -115,5 +121,10 @@ for (const n of notes) {
   const images = n.dir + 'images'
   if (existsSync(images)) cpSync(images, 'dist/'+images, {recursive:true})
   writeFileSync('dist/'+n.dir+'index.html', page(n.root,n.title,n.summary,article(n),true))
+  n.chapters.forEach((c,i)=>{
+    const dest = 'dist/'+n.dir+c.slug
+    mkdirSync(dest,{recursive:true})
+    writeFileSync(dest+'index.html', page(n.root+'../',c.title+' · '+n.title,c.summary,chapterPage(n,i,repo),true))
+  })
   console.log(n.dir, n.sections.length, 'sections')
 }

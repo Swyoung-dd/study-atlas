@@ -1,6 +1,6 @@
 # 学习手记 · Study Atlas
 
-[打开学习目录](https://swyoung-dd.github.io/study-atlas/) · [阅读《图解 Transformer》](https://swyoung-dd.github.io/study-atlas/ai/deep-learning/transformer/)
+[打开学习目录](https://swyoung-dd.github.io/study-atlas/) · [LangChain 学习指南](https://swyoung-dd.github.io/study-atlas/ai/applications/langchain/) · [阅读《图解 Transformer》](https://swyoung-dd.github.io/study-atlas/ai/deep-learning/transformer/)
 
 这里按主题存放中文学习笔记。首页按分类列出文章，可搜索标题、分类、摘要和章节名。按 `/` 聚焦搜索框。
 
@@ -10,6 +10,11 @@
 
 ```text
 ai/                         人工智能
+  applications/             AI 应用开发
+    langchain/
+      index.md              导读与学习路线
+      chapters/             每章一份 Markdown
+      examples/             虚构图书馆的练习与测试
   deep-learning/            深度学习
     transformer/
       index.md              文章正文
@@ -50,6 +55,10 @@ databases/mysql: MySQL
 ```
 
 将改动推送到 `main`，GitHub Actions 会自动构建目录和文章并发布到 GitHub Pages。文章地址与文件夹路径一致，移动目录会改变链接。首页展示日期最新的笔记。
+
+## 添加多章长文
+
+在文章的 `index.md` 文件头中增加 `series: true`。正文作为导读，不使用二级标题。将章节按顺序命名为 `chapters/01-start.md`、`chapters/02-next.md` 等。每章依次写一级标题、空行、一行简介、空行、若干二级标题与正文。构建会生成总目录、分节链接与前后章导航。示例可参考 [LangChain 章节](ai/applications/langchain/chapters/)。
 
 ## 本地构建
 

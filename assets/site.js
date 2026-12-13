@@ -72,3 +72,24 @@ if (slider) {
   document.querySelector('#lab button').onclick = ()=>{slider.value = 3; update()}
   update()
 }
+
+for (const code of document.querySelectorAll('.chapter pre code.language-python, .chapter pre code.language-bash')) {
+  const bar = document.createElement('div')
+  bar.className = 'copy-row'
+  bar.textContent = code.className.split('language-')[1]
+  const button = document.createElement('button')
+  button.textContent = '复制代码'
+  button.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(code.textContent)
+      button.textContent = '已复制'
+    } catch {
+      const selection = window.getSelection()
+      selection.selectAllChildren(code)
+      button.textContent = '已选中，请手动复制'
+    }
+    setTimeout(()=>{button.textContent = '复制代码'},2000)
+  }
+  bar.append(button)
+  code.parentElement.before(bar)
+}
