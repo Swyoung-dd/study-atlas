@@ -1,0 +1,12 @@
+<section id="lab" aria-label="注意力计算器">
+<div class="labtitle"><strong>动手算一次</strong><button type="button">恢复原值 ↺</button></div>
+<label for="score">“吃”与“小猫”的点积 <output for="score">3</output></label>
+<input id="score" type="range" min="-3" max="6" step="0.1" value="3">
+<div class="bars">
+<div>小猫 <meter min="0" max="1" value=".576" aria-label="小猫权重"></meter><span>57.6%</span></div>
+<div>喜欢 <meter min="0" max="1" value=".284" aria-label="喜欢权重"></meter><span>28.4%</span></div>
+<div>吃 <meter min="0" max="1" value=".14" aria-label="吃权重"></meter><span>14.0%</span></div>
+</div>
+<div class="result" aria-live="polite">输出向量　[0.716, 0.424]</div>
+<p>把分数调到 2，观察“小猫”和“喜欢”的权重。再往左拖，看看输出向量的第二个数怎么变。</p>
+</section>
